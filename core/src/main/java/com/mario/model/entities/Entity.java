@@ -1,6 +1,7 @@
 package com.mario.model.entities;
 
 import com.badlogic.gdx.math.Vector2;
+import com.mario.model.CollisionGrid;
 
 /**
  * Tout ce qui existe dans un niveau (joueur, pièce, ennemi...).
@@ -22,8 +23,8 @@ public abstract class Entity {
         this.height = height;
     }
 
-    /** Met à jour l'état de l'entité (déplacement, IA...). */
-    public abstract void update(float delta);
+    /** Met à jour l'état de l'entité ; la grille permet de tenir compte des obstacles. */
+    public abstract void update(float delta, CollisionGrid grid);
 
     /** Identifiant du type, identique à celui écrit dans Tiled ("player", "coin"...). */
     public String getType() {
@@ -36,6 +37,10 @@ public abstract class Entity {
 
     public float getY() {
         return position.y;
+    }
+
+    public void setPosition(float x, float y) {
+        position.set(x, y);
     }
 
     public float getWidth() {

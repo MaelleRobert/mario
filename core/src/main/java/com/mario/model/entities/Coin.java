@@ -1,5 +1,7 @@
 package com.mario.model.entities;
 
+import com.mario.model.CollisionGrid;
+
 /** Une pièce à ramasser. */
 public class Coin extends Entity {
 
@@ -10,7 +12,7 @@ public class Coin extends Entity {
     }
 
     @Override
-    public void update(float delta) {
+    public void update(float delta, CollisionGrid grid) {
         // Une pièce ne bouge pas.
     }
 }

@@ -21,27 +21,33 @@ import java.util.Map;
  * Dessine les entités. L'apparence est décidée ici (vue), jamais dans Tiled :
  * un registre associe chaque type d'entité à une animation.
  * Un type sans animation enregistrée est simplement ignoré.
+ *
+ * L'image est ancrée sur le BAS de la hitbox de l'entité, décalée de la marge
+ * transparente située sous les pieds du sprite : les pieds touchent donc le sol.
  */
 public class EntityRenderer implements Disposable {
 
     private final SpriteBatch batch = new SpriteBatch();
     private final List<Texture> textures = new ArrayList<>();
     private final Map<String, Animation<TextureRegion>> animations = new HashMap<>();
+    private final Map<String, Float> feetPadding = new HashMap<>();
     private float stateTime = 0f;
 
     public EntityRenderer() {
-        // type, fichier, largeur/hauteur d'une image, ligne de la feuille, nb d'images, durée d'une image
-        registerAnimation(Player.TYPE, "sprites/knight.png", 32, 32, 0, 4, 0.2f); // animation "idle"
-        registerAnimation(Coin.TYPE, "sprites/coin.png", 16, 16, 0, 12, 0.08f);
+        // type, fichier, largeur/hauteur d'une image, ligne de la feuille, nb d'images,
+        // durée d'une image, pixels transparents sous les pieds dans l'image
+        registerAnimation(Player.TYPE, "sprites/knight.png", 32, 32, 0, 4, 0.2f, 4f); // animation "idle"
+        registerAnimation(Coin.TYPE, "sprites/coin.png", 16, 16, 0, 12, 0.08f, 0f);
     }
 
     private void registerAnimation(String type, String file, int frameWidth, int frameHeight,
-                                   int row, int frameCount, float frameDuration) {
+                                   int row, int frameCount, float frameDuration, float paddingBottom) {
         Texture texture = new Texture(Gdx.files.internal(file));
         textures.add(texture);
         TextureRegion[][] grid = TextureRegion.split(texture, frameWidth, frameHeight);
         TextureRegion[] frames = Arrays.copyOfRange(grid[row], 0, frameCount);
         animations.put(type, new Animation<>(frameDuration, frames));
+        feetPadding.put(type, paddingBottom);
     }
 
     public void render(OrthographicCamera camera, List<Entity> entities, float delta) {
@@ -54,9 +60,9 @@ public class EntityRenderer implements Disposable {
                 continue; // aucun rendu défini pour ce type
             }
             TextureRegion frame = animation.getKeyFrame(stateTime, true);
-            // La position de l'entité est son centre : on centre l'image dessus.
+            // Centré horizontalement sur l'entité, posé sur le bas de sa hitbox.
             float x = entity.getX() - frame.getRegionWidth() / 2f;
-            float y = entity.getY() - frame.getRegionHeight() / 2f;
+            float y = entity.getY() - entity.getHeight() / 2f - feetPadding.get(entity.getType());
             batch.draw(frame, x, y);
         }
         batch.end();

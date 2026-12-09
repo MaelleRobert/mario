@@ -8,25 +8,29 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Données logiques d'un niveau : dimensions et entités. Aucune dépendance au dessin.
+ * Données logiques d'un niveau : dimensions, collisions et entités.
+ * Aucune dépendance au dessin.
  */
 public class Level {
 
     private final int widthInTiles;
     private final int heightInTiles;
     private final int tileSize;
+    private final CollisionGrid collisions;
     private final List<Entity> entities;
 
-    public Level(int widthInTiles, int heightInTiles, int tileSize, List<Entity> entities) {
+    public Level(int widthInTiles, int heightInTiles, int tileSize,
+                 CollisionGrid collisions, List<Entity> entities) {
         this.widthInTiles = widthInTiles;
         this.heightInTiles = heightInTiles;
         this.tileSize = tileSize;
+        this.collisions = collisions;
         this.entities = new ArrayList<>(entities);
     }
 
     public void update(float delta) {
         for (Entity entity : entities) {
-            entity.update(delta);
+            entity.update(delta, collisions);
         }
     }
 
@@ -40,6 +44,10 @@ public class Level {
 
     public int getTileSize() {
         return tileSize;
+    }
+
+    public CollisionGrid getCollisions() {
+        return collisions;
     }
 
     public List<Entity> getEntities() {

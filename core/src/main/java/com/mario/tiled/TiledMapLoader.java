@@ -5,9 +5,12 @@ import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.mario.model.CollisionGrid;
 import com.mario.model.Level;
 import com.mario.model.SpawnPoint;
+import com.mario.model.TileCollision;
 import com.mario.model.entities.Entity;
 
 import java.util.ArrayList;
@@ -20,14 +23,16 @@ import java.util.Map;
  * Seule classe qui connaît le format Tiled : elle lit le .tmx et fabrique un Level.
  *
  * Convention (le "contrat" avec Tiled) :
- *  - un calque d'objets nommé "entities" ;
- *  - chaque objet a un champ Class/Type ("player", "coin", ...) ;
- *  - la position de l'objet est celle de son point ;
- *  - les propriétés personnalisées de l'objet (ex. "speed") sont transmises à la factory.
+ *  - un calque d'objets nommé "entities" ; chaque objet a un champ Class/Type
+ *    ("player", "coin", ...), sa position est celle de son point, et ses propriétés
+ *    personnalisées (ex. "speed") sont transmises à la factory ;
+ *  - tout calque de tuiles ayant une propriété "collision" ("solid" ou "one_way")
+ *    rend ses tuiles solides ; un calque sans cette propriété est purement décoratif.
  */
 public class TiledMapLoader {
 
     private static final String ENTITIES_LAYER = "entities";
+    private static final String COLLISION_PROPERTY = "collision";
 
     private final TmxMapLoader loader = new TmxMapLoader();
     private final TiledEntityFactory factory = new TiledEntityFactory();
@@ -44,8 +49,49 @@ public class TiledMapLoader {
         int height = props.get("height", Integer.class);
         int tileSize = props.get("tilewidth", Integer.class);
 
-        return new Level(width, height, tileSize, createEntities(map));
+        CollisionGrid collisions = buildCollisionGrid(map, width, height, tileSize);
+        return new Level(width, height, tileSize, collisions, createEntities(map));
     }
+
+    // ---------- collisions ----------
+
+    private CollisionGrid buildCollisionGrid(TiledMap map, int width, int height, int tileSize) {
+        CollisionGrid grid = new CollisionGrid(width, height, tileSize);
+        for (MapLayer layer : map.getLayers()) {
+            if (!(layer instanceof TiledMapTileLayer)) {
+                continue;
+            }
+            String value = layer.getProperties().get(COLLISION_PROPERTY, String.class);
+            if (value == null) {
+                continue; // calque décoratif
+            }
+            TileCollision collision = TileCollision.fromTiledName(value);
+            if (collision == null) {
+                Gdx.app.error("TiledMapLoader", "Valeur de collision inconnue '" + value
+                    + "' sur le calque '" + layer.getName() + "'");
+                continue;
+            }
+            int marked = markLayer(grid, (TiledMapTileLayer) layer, collision);
+            Gdx.app.log("COLLISIONS", layer.getName() + " : " + marked + " cases " + value);
+        }
+        return grid;
+    }
+
+    private int markLayer(CollisionGrid grid, TiledMapTileLayer layer, TileCollision collision) {
+        int count = 0;
+        for (int col = 0; col < layer.getWidth(); col++) {
+            for (int row = 0; row < layer.getHeight(); row++) {
+                TiledMapTileLayer.Cell cell = layer.getCell(col, row); // ligne 0 = bas de la carte
+                if (cell != null && cell.getTile() != null) {
+                    grid.mark(col, row, collision);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    // ---------- entités ----------
 
     private List<Entity> createEntities(TiledMap map) {
         List<Entity> entities = new ArrayList<>();
