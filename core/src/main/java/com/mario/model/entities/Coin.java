@@ -2,17 +2,13 @@ package com.mario.model.entities;
 
 import com.mario.model.CollisionGrid;
 
-/** Une pièce à ramasser. Sa valeur est configurable depuis Tiled (propriété "value"). */
+/** Une pièce à ramasser. */
 public class Coin extends Entity implements Collectible {
 
     public static final String TYPE = "coin";
-    public static final int DEFAULT_VALUE = 1;
 
-    private final int value;
-
-    public Coin(float x, float y, int value) {
+    public Coin(float x, float y) {
         super(TYPE, x, y, 16f, 16f);
-        this.value = value;
     }
 
     @Override
@@ -22,7 +18,7 @@ public class Coin extends Entity implements Collectible {
 
     @Override
     public void collect(Player player) {
-        player.addScore(value);
+        player.addCoin();
         remove();
     }
 }

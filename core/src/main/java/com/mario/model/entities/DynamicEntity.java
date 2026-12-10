@@ -13,6 +13,7 @@ public abstract class DynamicEntity extends Entity {
 
     private final Vector2 velocity = new Vector2();
     private boolean onGround = false;
+    private boolean facingRight = true;
 
     protected DynamicEntity(String type, float x, float y, float width, float height) {
         super(type, x, y, width, height);
@@ -21,11 +22,30 @@ public abstract class DynamicEntity extends Entity {
     @Override
     public final void update(float delta, CollisionGrid grid) {
         decide(delta);
+        if (velocity.x > 0f) {
+            facingRight = true;
+        } else if (velocity.x < 0f) {
+            facingRight = false;
+        }
         PhysicsEngine.step(this, delta, grid);
     }
 
     /** Fixe la vitesse voulue (marche, saut...) avant l'application de la physique. */
     protected abstract void decide(float delta);
+
+    /** En l'air : saut ; au sol : course si l'entité avance, sinon immobile. */
+    @Override
+    public EntityState getState() {
+        if (!onGround) {
+            return EntityState.JUMP;
+        }
+        return velocity.x != 0f ? EntityState.RUN : EntityState.IDLE;
+    }
+
+    @Override
+    public boolean isFacingRight() {
+        return facingRight;
+    }
 
     public float getVelocityX() {
         return velocity.x;

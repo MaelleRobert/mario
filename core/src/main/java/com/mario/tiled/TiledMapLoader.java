@@ -11,6 +11,7 @@ import com.mario.model.CollisionGrid;
 import com.mario.model.Level;
 import com.mario.model.SpawnPoint;
 import com.mario.model.TileCollision;
+import com.mario.model.entities.Coin;
 import com.mario.model.entities.Entity;
 
 import java.util.ArrayList;
@@ -27,7 +28,9 @@ import java.util.Map;
  *    ("player", "coin", ...), sa position est celle de son point, et ses propriétés
  *    personnalisées (ex. "speed") sont transmises à la factory ;
  *  - tout calque de tuiles ayant une propriété "collision" ("solid" ou "one_way")
- *    rend ses tuiles solides ; un calque sans cette propriété est purement décoratif.
+ *    rend ses tuiles solides ; un calque sans cette propriété est purement décoratif ;
+ *  - la propriété entière "coins_required" de la carte donne l'objectif de pièces ;
+ *    sans elle, il faut toutes les pièces posées sur la carte.
  */
 public class TiledMapLoader {
 
@@ -50,7 +53,23 @@ public class TiledMapLoader {
         int tileSize = props.get("tilewidth", Integer.class);
 
         CollisionGrid collisions = buildCollisionGrid(map, width, height, tileSize);
-        return new Level(width, height, tileSize, collisions, createEntities(map));
+        List<Entity> entities = createEntities(map);
+        int coinsRequired = readCoinsRequired(props, entities);
+        return new Level(width, height, tileSize, collisions, coinsRequired, entities);
+    }
+
+    private int readCoinsRequired(MapProperties mapProperties, List<Entity> entities) {
+        Integer configured = mapProperties.get("coins_required", Integer.class);
+        if (configured != null) {
+            return configured;
+        }
+        int total = 0;
+        for (Entity entity : entities) {
+            if (entity instanceof Coin) {
+                total++;
+            }
+        }
+        return total;
     }
 
     // ---------- collisions ----------

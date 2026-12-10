@@ -32,6 +32,16 @@ public abstract class Entity {
         return type;
     }
 
+    /** État courant, utilisé par la vue pour choisir l'animation. Immobile par défaut. */
+    public EntityState getState() {
+        return EntityState.IDLE;
+    }
+
+    /** Vrai si l'entité regarde vers la droite (la vue retourne l'image sinon). */
+    public boolean isFacingRight() {
+        return true;
+    }
+
     public float getX() {
         return position.x;
     }

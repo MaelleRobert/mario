@@ -1,53 +1,67 @@
 package com.mario.view;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
 import com.mario.model.entities.Coin;
 import com.mario.model.entities.Entity;
+import com.mario.model.entities.EntityState;
 import com.mario.model.entities.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * Dessine les entités. L'apparence est décidée ici (vue), jamais dans Tiled :
- * un registre associe chaque type d'entité à une animation.
- * Un type sans animation enregistrée est simplement ignoré.
- *
- * L'image est ancrée sur le BAS de la hitbox de l'entité, décalée de la marge
- * transparente située sous les pieds du sprite : les pieds touchent donc le sol.
+ * un registre associe chaque (type d'entité, état) à une animation.
+ * Si un état n'a pas d'animation, on retombe sur IDLE ; sans animation du tout,
+ * l'entité n'est pas dessinée.
  */
 public class EntityRenderer implements Disposable {
 
     private final SpriteBatch batch = new SpriteBatch();
-    private final List<Texture> textures = new ArrayList<>();
-    private final Map<String, Animation<TextureRegion>> animations = new HashMap<>();
+    private final List<SpriteSheet> sheets = new ArrayList<>();
+    private final Map<String, Map<EntityState, Animation<TextureRegion>>> animations = new HashMap<>();
     private final Map<String, Float> feetPadding = new HashMap<>();
     private float stateTime = 0f;
 
     public EntityRenderer() {
-        // type, fichier, largeur/hauteur d'une image, ligne de la feuille, nb d'images,
-        // durée d'une image, pixels transparents sous les pieds dans l'image
-        registerAnimation(Player.TYPE, "sprites/knight.png", 32, 32, 0, 4, 0.2f, 4f); // animation "idle"
-        registerAnimation(Coin.TYPE, "sprites/coin.png", 16, 16, 0, 12, 0.08f, 0f);
+        // Chevalier : images de 32x32 ; 4 px transparents sous ses pieds dans l'image.
+        SpriteSheet knight = addSheet("sprites/knight.png", 32, 32);
+        setFeetPadding(Player.TYPE, 4f);
+        register(Player.TYPE, EntityState.IDLE, knight.animation(0, 0, 4, 0.2f));
+        register(Player.TYPE, EntityState.RUN, knight.animation(2, 0, 8, 0.08f));
+        register(Player.TYPE, EntityState.JUMP, knight.animation(2, 2, 1, 1f)); // une seule image
+
+        // Pièce : images de 16x16, pas de marge sous les pieds.
+        SpriteSheet coin = addSheet("sprites/coin.png", 16, 16);
+        setFeetPadding(Coin.TYPE, 0f);
+        register(Coin.TYPE, EntityState.IDLE, coin.animation(0, 0, 12, 0.08f));
     }
 
-    private void registerAnimation(String type, String file, int frameWidth, int frameHeight,
-                                   int row, int frameCount, float frameDuration, float paddingBottom) {
-        Texture texture = new Texture(Gdx.files.internal(file));
-        textures.add(texture);
-        TextureRegion[][] grid = TextureRegion.split(texture, frameWidth, frameHeight);
-        TextureRegion[] frames = Arrays.copyOfRange(grid[row], 0, frameCount);
-        animations.put(type, new Animation<>(frameDuration, frames));
-        feetPadding.put(type, paddingBottom);
+    private SpriteSheet addSheet(String file, int frameWidth, int frameHeight) {
+        SpriteSheet sheet = new SpriteSheet(file, frameWidth, frameHeight);
+        sheets.add(sheet);
+        return sheet;
+    }
+
+    private void register(String type, EntityState state, Animation<TextureRegion> animation) {
+        Map<EntityState, Animation<TextureRegion>> byState = animations.get(type);
+        if (byState == null) {
+            byState = new EnumMap<>(EntityState.class);
+            animations.put(type, byState);
+        }
+        byState.put(state, animation);
+    }
+
+    /** Pixels transparents sous les pieds dans l'image : sert à poser les pieds sur le sol. */
+    private void setFeetPadding(String type, float padding) {
+        feetPadding.put(type, padding);
     }
 
     public void render(OrthographicCamera camera, List<Entity> entities, float delta) {
@@ -55,24 +69,42 @@ public class EntityRenderer implements Disposable {
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
         for (Entity entity : entities) {
-            Animation<TextureRegion> animation = animations.get(entity.getType());
+            Animation<TextureRegion> animation = findAnimation(entity);
             if (animation == null) {
                 continue; // aucun rendu défini pour ce type
             }
-            TextureRegion frame = animation.getKeyFrame(stateTime, true);
-            // Centré horizontalement sur l'entité, posé sur le bas de sa hitbox.
-            float x = entity.getX() - frame.getRegionWidth() / 2f;
-            float y = entity.getY() - entity.getHeight() / 2f - feetPadding.get(entity.getType());
-            batch.draw(frame, x, y);
+            drawFrame(entity, animation.getKeyFrame(stateTime, true));
         }
         batch.end();
+    }
+
+    private Animation<TextureRegion> findAnimation(Entity entity) {
+        Map<EntityState, Animation<TextureRegion>> byState = animations.get(entity.getType());
+        if (byState == null) {
+            return null;
+        }
+        Animation<TextureRegion> animation = byState.get(entity.getState());
+        return animation != null ? animation : byState.get(EntityState.IDLE);
+    }
+
+    private void drawFrame(Entity entity, TextureRegion frame) {
+        float w = frame.getRegionWidth();
+        float h = frame.getRegionHeight();
+        // L'image est centrée sur l'entité en X, et posée sur le bas de sa hitbox en Y.
+        float x = entity.getX() - w / 2f;
+        float y = entity.getY() - entity.getHeight() / 2f - feetPadding.get(entity.getType());
+        if (entity.isFacingRight()) {
+            batch.draw(frame, x, y, w, h);
+        } else {
+            batch.draw(frame, x + w, y, -w, h); // largeur négative = image retournée
+        }
     }
 
     @Override
     public void dispose() {
         batch.dispose();
-        for (Texture texture : textures) {
-            texture.dispose();
+        for (SpriteSheet sheet : sheets) {
+            sheet.dispose();
         }
     }
 }

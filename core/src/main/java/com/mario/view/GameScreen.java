@@ -70,7 +70,7 @@ public class GameScreen implements Screen {
 
         worldRenderer.render(camera, level.getEntities(), dt);
         if (player != null) {
-            hudRenderer.render(player.getScore());
+            hudRenderer.render(player.getCoins(), level.getCoinsRequired());
         }
     }
 
