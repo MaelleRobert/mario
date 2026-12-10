@@ -1,5 +1,6 @@
 package com.mario.model;
 
+import com.mario.model.entities.Collectible;
 import com.mario.model.entities.Entity;
 import com.mario.model.entities.Player;
 
@@ -18,6 +19,7 @@ public class Level {
     private final int tileSize;
     private final CollisionGrid collisions;
     private final List<Entity> entities;
+    private final List<LevelListener> listeners = new ArrayList<>();
 
     public Level(int widthInTiles, int heightInTiles, int tileSize,
                  CollisionGrid collisions, List<Entity> entities) {
@@ -28,9 +30,32 @@ public class Level {
         this.entities = new ArrayList<>(entities);
     }
 
+    public void addListener(LevelListener listener) {
+        listeners.add(listener);
+    }
+
     public void update(float delta) {
         for (Entity entity : entities) {
             entity.update(delta, collisions);
+        }
+        collectItems();
+        // Retrait après les boucles : supprimer pendant un parcours casserait l'itération.
+        entities.removeIf(Entity::isRemoved);
+    }
+
+    /** Fait ramasser au joueur tout objet ramassable qu'il touche. */
+    private void collectItems() {
+        Player player = getPlayer();
+        if (player == null) {
+            return;
+        }
+        for (Entity entity : entities) {
+            if (entity instanceof Collectible && !entity.isRemoved() && entity.overlaps(player)) {
+                ((Collectible) entity).collect(player);
+                for (LevelListener listener : listeners) {
+                    listener.onEntityCollected(entity);
+                }
+            }
         }
     }
 

@@ -14,8 +14,8 @@ import com.mario.model.entities.Player;
 import com.mario.tiled.TiledMapLoader;
 
 /**
- * Écran de jeu. Étape 3 : le joueur se déplace, saute et entre en collision avec les tuiles ;
- * la caméra le suit sans sortir de la carte.
+ * Écran de jeu : assemble le niveau, les rendus (monde, interface), le son
+ * et le contrôleur du joueur. La caméra suit le joueur sans sortir de la carte.
  */
 public class GameScreen implements Screen {
 
@@ -26,7 +26,10 @@ public class GameScreen implements Screen {
     private static final float MAX_DELTA = 1f / 30f;
 
     private final Level level;
+    private final Player player;                      // null si la carte n'a pas de joueur
     private final WorldRenderer worldRenderer;
+    private final HudRenderer hudRenderer = new HudRenderer(VIEW_WIDTH, VIEW_HEIGHT);
+    private final SoundEffects soundEffects = new SoundEffects();
     private final PlayerController playerController; // null si la carte n'a pas de joueur
     private final OrthographicCamera camera = new OrthographicCamera();
     private final Viewport viewport = new FitViewport(VIEW_WIDTH, VIEW_HEIGHT, camera);
@@ -36,8 +39,9 @@ public class GameScreen implements Screen {
         TiledMap map = loader.loadMap(mapPath);
         this.level = loader.buildLevel(map);
         this.worldRenderer = new WorldRenderer(map);
+        this.level.addListener(soundEffects);
 
-        Player player = level.getPlayer();
+        this.player = level.getPlayer();
         if (player != null) {
             this.playerController = new PlayerController(player);
             camera.position.set(player.getX(), player.getY(), 0);
@@ -65,10 +69,12 @@ public class GameScreen implements Screen {
         camera.update();
 
         worldRenderer.render(camera, level.getEntities(), dt);
+        if (player != null) {
+            hudRenderer.render(player.getScore());
+        }
     }
 
     private void followPlayer() {
-        Player player = level.getPlayer();
         if (player != null) {
             camera.position.x = player.getX();
             camera.position.y = player.getY();
@@ -96,6 +102,8 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         worldRenderer.dispose();
+        hudRenderer.dispose();
+        soundEffects.dispose();
     }
 
     @Override public void show() { }

@@ -17,6 +17,7 @@ public class Player extends DynamicEntity {
 
     private int moveDirection = 0; // -1 gauche, 0 immobile, +1 droite
     private boolean jumpRequested = false;
+    private int score = 0;
 
     public Player(float x, float y) {
         super(TYPE, x, y, 14f, 16f);
@@ -30,6 +31,14 @@ public class Player extends DynamicEntity {
 
     public void requestJump() {
         this.jumpRequested = true;
+    }
+
+    public void addScore(int points) {
+        score += points;
+    }
+
+    public int getScore() {
+        return score;
     }
 
     @Override

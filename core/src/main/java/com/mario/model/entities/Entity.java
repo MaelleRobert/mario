@@ -15,6 +15,7 @@ public abstract class Entity {
     protected final Vector2 position;
     private final float width;
     private final float height;
+    private boolean removed = false;
 
     protected Entity(String type, float x, float y, float width, float height) {
         this.type = type;
@@ -49,5 +50,20 @@ public abstract class Entity {
 
     public float getHeight() {
         return height;
+    }
+
+    /** Vrai si les rectangles (hitbox) des deux entités se chevauchent. */
+    public boolean overlaps(Entity other) {
+        return Math.abs(getX() - other.getX()) < (width + other.width) / 2f
+            && Math.abs(getY() - other.getY()) < (height + other.height) / 2f;
+    }
+
+    /** Marque l'entité à retirer : le niveau la supprime une fois la mise à jour terminée. */
+    public void remove() {
+        removed = true;
+    }
+
+    public boolean isRemoved() {
+        return removed;
     }
 }
