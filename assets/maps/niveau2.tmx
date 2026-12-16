@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="60" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="8">
+ <properties>
+  <property name="intro_text">Tu as survécu à la prairie ? Bravo...
+Mais ici, le soleil ne pardonne pas.
+Mes slimes verts patrouillent dans les dunes.
+Ramène-moi 5 pièces, sans te faire croquer !
+Ha ha ha !</property>
+ </properties>
+ <tileset firstgid="1" source="../sprites/world_tileset.tsx"/>
+ <tileset firstgid="257" source="../sprites/platforms.tsx"/>
+ <layer id="1" name="background" width="60" height="20">
+  <data encoding="base64" compression="zlib">
+   eJztwzENACAMALD5PycBCUhAAhKQgAJsLKxNmhGRjY5mp6oWuJrdqlrgafb69QeNGJjO
+  </data>
+ </layer>
+ <layer id="2" name="ground" width="60" height="20">
+  <properties>
+   <property name="collision" value="solid"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJztlgkKhDAMRQPmBtMb9P53HIp+/IZ0c6zUwQeF2lTbmFXk5WUsS+d6q3xWVNa7RxrpOVTeC/JcnT/bSDroNq8RGve9zMciu4/30Lt/BpKe8Ok0Iq1Hekac85z9ezHvjo51nNdzTtof5BjH0EHlGNuejHMc7x0d65Huo1L3M7aPN0T2fObpYGW8ZudXg3vjf+MeJTuzbmpk6uwRs5fX7Tdz8qvI2ah0nmefp4BYYjy7Wfkof2Ny+YRzTW9ey+lV0vcu+L9y/mb/UiN/Yo0DNqe3xNgMdjpLa6/6L6BenKUlts/0haP4tS6h3/P6NujZUn/volYnaqCn4J7H9gCImTvqTY0vujQLmA==
+  </data>
+ </layer>
+ <layer id="3" name="platform" width="60" height="20">
+  <properties>
+   <property name="collision" value="one_way"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzt00EKABAQRmEWuAPuf07KVinF1Pzvq9nPawgBsFPntM10y6UupWi9wT+0+qTSmmdnEWnFonJzL3/YS8eJyrtU6QQAvDcA0QMBHg==
+  </data>
+ </layer>
+ <layer id="4" name="objet" width="60" height="20">
+  <data encoding="base64" compression="zlib">
+   eJztltsNgDAIRZ3JEXws4GMCdQHjBjq4+GvaEuuloOlJ7ofFCKS5SFFkvkKlXYAwNakhtZFxadD5e9JAGiPj0qDzT6SZtETGpUHkL2/PG/P+/iIXAq6+pxye8xXwbYT/fPVpEeoJ6T8r/45QT9r+l4DrCe0/C4Q8Zs1/CHx3eM087fmuTec4097jUqO9x6Xmj3Ocg5triP3HEq6Z5/J6JiPJCe5KGkc=
+  </data>
+ </layer>
+ <objectgroup id="5" name="entities">
+  <object id="1" type="player" x="7.625" y="193">
+   <point/>
+  </object>
+  <object id="2" type="coin" x="408.182" y="262">
+   <point/>
+  </object>
+  <object id="3" type="coin" x="376.182" y="120.182">
+   <point/>
+  </object>
+  <object id="4" type="coin" x="936.364" y="103.636">
+   <point/>
+  </object>
+  <object id="5" type="coin" x="776.182" y="40.7273">
+   <point/>
+  </object>
+  <object id="6" type="coin" x="584" y="121.273">
+   <point/>
+  </object>
+ </objectgroup>
+</map>

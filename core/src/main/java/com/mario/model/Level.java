@@ -19,16 +19,19 @@ public class Level {
     private final int tileSize;
     private final CollisionGrid collisions;
     private final int coinsRequired;
+    private final LevelInfo info;
     private final List<Entity> entities;
     private final List<LevelListener> listeners = new ArrayList<>();
 
     public Level(int widthInTiles, int heightInTiles, int tileSize,
-                 CollisionGrid collisions, int coinsRequired, List<Entity> entities) {
+                 CollisionGrid collisions, int coinsRequired, LevelInfo info,
+                 List<Entity> entities) {
         this.widthInTiles = widthInTiles;
         this.heightInTiles = heightInTiles;
         this.tileSize = tileSize;
         this.collisions = collisions;
         this.coinsRequired = coinsRequired;
+        this.info = info;
         this.entities = new ArrayList<>(entities);
     }
 
@@ -76,6 +79,16 @@ public class Level {
     /** Nombre de pièces à récupérer pour réussir le niveau. */
     public int getCoinsRequired() {
         return coinsRequired;
+    }
+
+    public LevelInfo getInfo() {
+        return info;
+    }
+
+    /** Vrai quand le joueur a récupéré toutes les pièces demandées. */
+    public boolean isCompleted() {
+        Player player = getPlayer();
+        return player != null && coinsRequired > 0 && player.getCoins() >= coinsRequired;
     }
 
     public CollisionGrid getCollisions() {

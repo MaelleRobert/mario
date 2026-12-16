@@ -9,6 +9,7 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.mario.model.CollisionGrid;
 import com.mario.model.Level;
+import com.mario.model.LevelInfo;
 import com.mario.model.SpawnPoint;
 import com.mario.model.TileCollision;
 import com.mario.model.entities.Coin;
@@ -29,8 +30,11 @@ import java.util.Map;
  *    personnalisées (ex. "speed") sont transmises à la factory ;
  *  - tout calque de tuiles ayant une propriété "collision" ("solid" ou "one_way")
  *    rend ses tuiles solides ; un calque sans cette propriété est purement décoratif ;
- *  - la propriété entière "coins_required" de la carte donne l'objectif de pièces ;
- *    sans elle, il faut toutes les pièces posées sur la carte.
+ *  - propriétés de la CARTE (toutes facultatives) :
+ *      coins_required (int) : objectif de pièces, par défaut toutes celles posées sur la carte ;
+ *      intro_text / outro_text (string) : textes avant / après le niveau ("\n" = retour à la ligne) ;
+ *      music (string) : chemin de la musique, relatif à assets (ex. music/desert.mp3) ;
+ *      next_map (string) : chemin de la carte suivante (ex. maps/niveau2.tmx).
  */
 public class TiledMapLoader {
 
@@ -55,7 +59,27 @@ public class TiledMapLoader {
         CollisionGrid collisions = buildCollisionGrid(map, width, height, tileSize);
         List<Entity> entities = createEntities(map);
         int coinsRequired = readCoinsRequired(props, entities);
-        return new Level(width, height, tileSize, collisions, coinsRequired, entities);
+        return new Level(width, height, tileSize, collisions, coinsRequired, readInfo(props), entities);
+    }
+
+    private LevelInfo readInfo(MapProperties props) {
+        return new LevelInfo(
+            readText(props, "intro_text"),
+            readText(props, "outro_text"),
+            readString(props, "music"),
+            readString(props, "next_map"));
+    }
+
+    /** Valeur texte d'une propriété, ou null si elle est absente ou vide. */
+    private String readString(MapProperties props, String key) {
+        String value = props.get(key, String.class);
+        return (value == null || value.trim().isEmpty()) ? null : value.trim();
+    }
+
+    /** Comme readString, en transformant les "\n" écrits dans Tiled en vrais retours à la ligne. */
+    private String readText(MapProperties props, String key) {
+        String value = readString(props, key);
+        return value == null ? null : value.replace("\\n", "\n");
     }
 
     private int readCoinsRequired(MapProperties mapProperties, List<Entity> entities) {
