@@ -49,6 +49,8 @@ public class TiledEntityFactory {
         register(Player.TYPE, s -> new Player(s.getX(), s.getY()));
         register(Coin.TYPE, s -> new Coin(s.getX(), s.getY()));
         register(SlimeGreen.TYPE, s -> new SlimeGreen(
-            s.getX(), s.getY(), s.getFloat("speed", SlimeGreen.DEFAULT_SPEED)));
+            s.getX(), s.getY(),
+            s.getFloat("speed", SlimeGreen.DEFAULT_SPEED),
+            s.getFloat("range", SlimeGreen.DEFAULT_RANGE)));
     }
 }

@@ -20,18 +20,24 @@ public class MarioGame extends Game {
 
     @Override
     public void create() {
-        startLevel(FIRST_LEVEL);
+        loadLevel(FIRST_LEVEL, true);
     }
 
-    /** Charge un niveau, montre son introduction s'il en a une, puis lance la partie. */
-    private void startLevel(String mapPath) {
+    /**
+     * Charge un niveau, montre son introduction s'il en a une (et si demandé), puis lance la partie.
+     * Si le joueur échoue, le niveau est rechargé sans l'introduction : pièces remises en place.
+     */
+    private void loadLevel(String mapPath, boolean withIntro) {
         TiledMapLoader loader = new TiledMapLoader();
         TiledMap map = loader.loadMap(mapPath);
         Level level = loader.buildLevel(map);
         LevelInfo info = level.getInfo();
 
-        Runnable play = () -> switchTo(new GameScreen(map, level, () -> onLevelCompleted(info)));
-        if (info.getIntroText() != null) {
+        Runnable play = () -> switchTo(new GameScreen(map, level,
+            () -> onLevelCompleted(info),
+            () -> loadLevel(mapPath, false)));
+
+        if (withIntro && info.getIntroText() != null) {
             switchTo(new TextScreen(info.getIntroText(), play));
         } else {
             play.run();
@@ -48,7 +54,7 @@ public class MarioGame extends Game {
         // Dernier niveau (ou suivant introuvable) : on recommence la partie.
         String target = (next != null) ? next : FIRST_LEVEL;
 
-        Runnable proceed = () -> startLevel(target);
+        Runnable proceed = () -> loadLevel(target, true);
         if (info.getOutroText() != null) {
             switchTo(new TextScreen(info.getOutroText(), proceed));
         } else {

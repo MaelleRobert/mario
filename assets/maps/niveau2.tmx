@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="60" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="8">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="60" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="12">
  <properties>
   <property name="intro_text">Tu as survécu à la prairie ? Bravo...
 Mais ici, le soleil ne pardonne pas.
 Mes slimes verts patrouillent dans les dunes.
 Ramène-moi 5 pièces, sans te faire croquer !
 Ha ha ha !</property>
+  <property name="music" value="music/time_for_adventure.mp3"/>
  </properties>
  <tileset firstgid="1" source="../sprites/world_tileset.tsx"/>
  <tileset firstgid="257" source="../sprites/platforms.tsx"/>
@@ -52,6 +53,27 @@ Ha ha ha !</property>
    <point/>
   </object>
   <object id="6" type="coin" x="584" y="121.273">
+   <point/>
+  </object>
+  <object id="8" type="slime_green" x="583.563" y="32.9375">
+   <properties>
+    <property name="range" type="float" value="48"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="9" type="slime_green" x="127.5" y="196">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="10" type="slime_green" x="711" y="100">
+   <properties>
+    <property name="range" type="float" value="21"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
    <point/>
   </object>
  </objectgroup>

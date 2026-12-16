@@ -29,6 +29,7 @@ public final class PhysicsEngine {
         float halfH = body.getHeight() / 2f;
         int ts = grid.getTileSize();
         float newX = body.getX() + dx;
+        boolean blocked = false;
 
         if (dx != 0f) {
             int rowMin = tile(body.getY() - halfH + EPS, ts);
@@ -47,10 +48,12 @@ public final class PhysicsEngine {
                         newX = Math.max(newX, (col + 1) * ts + halfW);
                     }
                     body.setVelocityX(0f);
+                    blocked = true;
                 }
             }
         }
         body.setPosition(newX, body.getY());
+        body.setBlockedHorizontally(blocked);
     }
 
     private static void moveVertically(DynamicEntity body, float dy, CollisionGrid grid) {

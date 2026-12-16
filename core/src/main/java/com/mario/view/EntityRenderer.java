@@ -9,12 +9,15 @@ import com.mario.model.entities.Coin;
 import com.mario.model.entities.Entity;
 import com.mario.model.entities.EntityState;
 import com.mario.model.entities.Player;
+import com.mario.model.entities.SlimeGreen;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Dessine les entités. L'apparence est décidée ici (vue), jamais dans Tiled :
@@ -28,6 +31,7 @@ public class EntityRenderer implements Disposable {
     private final List<SpriteSheet> sheets = new ArrayList<>();
     private final Map<String, Map<EntityState, Animation<TextureRegion>>> animations = new HashMap<>();
     private final Map<String, Float> feetPadding = new HashMap<>();
+    private final Set<String> spritesFacingLeft = new HashSet<>(); // images dessinées vers la gauche
     private float stateTime = 0f;
 
     public EntityRenderer() {
@@ -42,6 +46,13 @@ public class EntityRenderer implements Disposable {
         SpriteSheet coin = addSheet("sprites/coin.png", 16, 16);
         setFeetPadding(Coin.TYPE, 0f);
         register(Coin.TYPE, EntityState.IDLE, coin.animation(0, 0, 12, 0.08f));
+
+        // Slime vert : images de 24x24, pieds tout en bas, dessiné vers la gauche.
+        // La ligne 1 de la feuille forme une boucle d'écrasement ; elle sert à tous les états.
+        SpriteSheet slime = addSheet("sprites/slime_green.png", 24, 24);
+        setFeetPadding(SlimeGreen.TYPE, 0f);
+        spritesFacingLeft.add(SlimeGreen.TYPE);
+        register(SlimeGreen.TYPE, EntityState.IDLE, slime.animation(1, 0, 4, 0.15f));
     }
 
     private SpriteSheet addSheet(String file, int frameWidth, int frameHeight) {
@@ -93,7 +104,8 @@ public class EntityRenderer implements Disposable {
         // L'image est centrée sur l'entité en X, et posée sur le bas de sa hitbox en Y.
         float x = entity.getX() - w / 2f;
         float y = entity.getY() - entity.getHeight() / 2f - feetPadding.get(entity.getType());
-        if (entity.isFacingRight()) {
+        boolean spriteFacesRight = !spritesFacingLeft.contains(entity.getType());
+        if (entity.isFacingRight() == spriteFacesRight) {
             batch.draw(frame, x, y, w, h);
         } else {
             batch.draw(frame, x + w, y, -w, h); // largeur négative = image retournée

@@ -1,29 +1,40 @@
 package com.mario.model.entities;
 
-import com.mario.model.CollisionGrid;
-
 /**
- * Un slime vert. Absent du niveau 1, mais déjà reconnu par la factory :
- * il suffira d'en poser un dans Tiled (type "slime_green") pour qu'il apparaisse.
+ * Un slime vert : il fait des allers-retours dans une zone autour de son point de départ,
+ * et fait aussi demi-tour contre un mur. Plus lent que le joueur. Dangereux au contact.
+ *
+ * Réglable depuis Tiled, sur l'objet : "range" (demi-largeur de la zone, en pixels)
+ * et "speed" (vitesse, en pixels par seconde).
+ * Astuce : choisir une zone qui reste au-dessus du sol, le slime ne regarde pas le vide.
  */
-public class SlimeGreen extends Entity {
+public class SlimeGreen extends DynamicEntity implements Hazard {
 
     public static final String TYPE = "slime_green";
-    public static final float DEFAULT_SPEED = 30f;
+    public static final float DEFAULT_SPEED = 30f;  // le joueur marche à 100
+    public static final float DEFAULT_RANGE = 48f;  // 3 cases de chaque côté
 
-    private final float speed; // configurable depuis Tiled via la propriété "speed"
+    private final float speed;
+    private final float leftLimit;
+    private final float rightLimit;
+    private int direction = 1; // +1 droite, -1 gauche
 
-    public SlimeGreen(float x, float y, float speed) {
-        super(TYPE, x, y, 16f, 12f);
+    public SlimeGreen(float x, float y, float speed, float range) {
+        super(TYPE, x, y, 14f, 12f);
         this.speed = speed;
-    }
-
-    public float getSpeed() {
-        return speed;
+        this.leftLimit = x - range;
+        this.rightLimit = x + range;
     }
 
     @Override
-    public void update(float delta, CollisionGrid grid) {
-        // à compléter (patrouille)
+    protected void decide(float delta) {
+        if (getX() >= rightLimit) {
+            direction = -1;
+        } else if (getX() <= leftLimit) {
+            direction = 1;
+        } else if (isBlockedHorizontally()) {
+            direction = -direction; // un mur : demi-tour
+        }
+        setVelocityX(direction * speed);
     }
 }

@@ -11,4 +11,7 @@ public interface LevelListener {
 
     /** Appelé quand le joueur vient de ramasser une entité. */
     void onEntityCollected(Entity entity);
+
+    /** Appelé quand le joueur touche un danger : le niveau est perdu. */
+    void onPlayerHurt();
 }

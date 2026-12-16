@@ -17,6 +17,7 @@ import java.util.Map;
 public class SoundEffects implements LevelListener, Disposable {
 
     private final Map<String, Sound> collectSounds = new HashMap<>();
+    private final Sound hurtSound = Gdx.audio.newSound(Gdx.files.internal("sounds/hurt.wav"));
 
     public SoundEffects() {
         collectSounds.put(Coin.TYPE, Gdx.audio.newSound(Gdx.files.internal("sounds/coin.wav")));
@@ -31,7 +32,13 @@ public class SoundEffects implements LevelListener, Disposable {
     }
 
     @Override
+    public void onPlayerHurt() {
+        hurtSound.play();
+    }
+
+    @Override
     public void dispose() {
+        hurtSound.dispose();
         for (Sound sound : collectSounds.values()) {
             sound.dispose();
         }

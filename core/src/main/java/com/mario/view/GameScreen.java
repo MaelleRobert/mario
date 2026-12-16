@@ -16,8 +16,8 @@ import com.mario.model.entities.Player;
 /**
  * Écran de jeu d'un niveau : assemble le niveau, les rendus (monde, interface), le son,
  * la musique et le contrôleur du joueur. La caméra suit le joueur sans sortir de la carte.
- * Possède la carte (la libère à la fin). Quand l'objectif est atteint, appelle l'action
- * donnée après une courte pause.
+ * Possède la carte (la libère à la fin). Quand l'objectif est atteint (ou le niveau perdu),
+ * appelle l'action correspondante après une courte pause.
  */
 public class GameScreen implements Screen {
 
@@ -27,6 +27,7 @@ public class GameScreen implements Screen {
     // Un trop grand pas de temps (fenêtre déplacée, lenteur) ferait traverser les murs.
     private static final float MAX_DELTA = 1f / 30f;
     private static final float COMPLETION_DELAY = 0.8f; // pause (s) après la dernière pièce
+    private static final float FAIL_DELAY = 0.7f;       // pause (s) après avoir touché un slime
     private static final float MUSIC_VOLUME = 0.4f;
 
     private final Level level;
@@ -37,15 +38,17 @@ public class GameScreen implements Screen {
     private final PlayerController playerController; // null si la carte n'a pas de joueur
     private final Music music;                        // null si le niveau n'a pas de musique
     private final Runnable onLevelCompleted;
+    private final Runnable onLevelFailed;
     private final OrthographicCamera camera = new OrthographicCamera();
     private final Viewport viewport = new FitViewport(VIEW_WIDTH, VIEW_HEIGHT, camera);
 
-    private float completionTimer = COMPLETION_DELAY;
+    private float endElapsed = 0f; // temps écoulé depuis la fin (réussite ou échec) du niveau
     private boolean finished = false;
 
-    public GameScreen(TiledMap map, Level level, Runnable onLevelCompleted) {
+    public GameScreen(TiledMap map, Level level, Runnable onLevelCompleted, Runnable onLevelFailed) {
         this.level = level;
         this.onLevelCompleted = onLevelCompleted;
+        this.onLevelFailed = onLevelFailed;
         this.worldRenderer = new WorldRenderer(map);
         this.level.addListener(soundEffects);
         this.music = loadMusic(level.getInfo().getMusicPath());
@@ -101,11 +104,13 @@ public class GameScreen implements Screen {
         }
         level.update(dt);
 
-        if (level.isCompleted()) {
-            completionTimer -= dt;
-            if (completionTimer <= 0f && !finished) {
+        if (!finished && (level.isCompleted() || level.isFailed())) {
+            endElapsed += dt;
+            float delay = level.isCompleted() ? COMPLETION_DELAY : FAIL_DELAY;
+            if (endElapsed >= delay) {
                 finished = true;
-                onLevelCompleted.run(); // remplace (et libère) cet écran : on ne touche plus à rien ensuite
+                // Remplace (et libère) cet écran : on ne touche plus à rien ensuite.
+                (level.isCompleted() ? onLevelCompleted : onLevelFailed).run();
                 return;
             }
         }

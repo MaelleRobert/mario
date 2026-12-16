@@ -14,6 +14,7 @@ public abstract class DynamicEntity extends Entity {
     private final Vector2 velocity = new Vector2();
     private boolean onGround = false;
     private boolean facingRight = true;
+    private boolean blockedHorizontally = false;
 
     protected DynamicEntity(String type, float x, float y, float width, float height) {
         super(type, x, y, width, height);
@@ -61,6 +62,15 @@ public abstract class DynamicEntity extends Entity {
 
     public void setVelocityY(float vy) {
         velocity.y = vy;
+    }
+
+    /** Vrai si, au dernier déplacement, l'entité a heurté un mur. */
+    public boolean isBlockedHorizontally() {
+        return blockedHorizontally;
+    }
+
+    public void setBlockedHorizontally(boolean blocked) {
+        this.blockedHorizontally = blocked;
     }
 
     public boolean isOnGround() {
