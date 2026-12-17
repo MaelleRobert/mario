@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="40" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="10" nextobjectid="21">
+ <properties>
+  <property name="intro_text">Ça suffit ! Personne n'est jamais allé aussi loin !
+Voici mon dernier refuge : un monde de glace où rien ne dure.
+Mes slimes verts gardent le sol, et les violets te guettent déjà.
+Les 5 dernières pièces de mon trésor sont ici. Tu n'auras pas droit à l'erreur.</property>
+  <property name="music" value="music/time_for_adventure.mp3"/>
+  <property name="outro_text">...Impossible. Tu as pris toutes mes pièces.
+Prairie, dunes, manoir hanté, glace : rien ne t'a arrêté.
+Je l'avoue, petit chevalier, je me suis trompé sur ton compte.
+Garde ce trésor, tu l'as bien mérité. Et si tu repasses par ici, mes slimes te salueront... de loin.
+
+FIN</property>
+ </properties>
+ <tileset firstgid="1" source="../sprites/world_tileset.tsx"/>
+ <tileset firstgid="257" source="../sprites/platforms.tsx"/>
+ <layer id="1" name="background" width="40" height="20">
+  <data encoding="base64" compression="zlib">
+   eJybwsDAMGUQ4yWDHG8ZxaN4FI/iEYqPDHJ8ZRSP4lE8ZPGTQY6/jGKKMAAEcWcf
+  </data>
+ </layer>
+ <layer id="2" name="ground" width="40" height="20">
+  <properties>
+   <property name="collision" value="solid"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJztUUEKwCAM8+Z8gfMF/v+H22CFELTtNsd2MFAKpq1JG8LExHdYIAJl5r5AhQiUmXsDlvfR+rT9t+5UldoR4NmaP88emH+qTZvv0afVPkVP21/wNz0TExZWCA8i9PW4EZBZZY98oa+c+ehpeYsUd3WlDmfNzpDFWyZeOPHi0empkbnpDO2WWIv6EmjL8Ma+efeeG4p3+RNvqdVbs1u7xre7kN4CbxsCFQ5z
+  </data>
+ </layer>
+ <layer id="3" name="platform" width="40" height="20">
+  <properties>
+   <property name="collision" value="one_way"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzt1DEKACAMA8D0AdX//1acbVFQMIXc1DGEUECkhmZAt/V2+5fpVIWMkvNgdwyYdsXa0cTUU0YZ36iQUWQn+qeMv/XGAHS3AUc=
+  </data>
+ </layer>
+ <layer id="4" name="objet" width="40" height="20">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFIxk0DrQDRgHRYDSuRsEoGAWjAAGGQ5lIDz8Mh3AiB4xUfw8VAABPqQMH
+  </data>
+ </layer>
+ <objectgroup id="9" name="entities">
+  <object id="9" type="player" x="311.455" y="273.636">
+   <point/>
+  </object>
+  <object id="10" type="coin" x="72.5455" y="54.9091">
+   <point/>
+  </object>
+  <object id="11" type="coin" x="40.5" y="231">
+   <point/>
+  </object>
+  <object id="12" type="coin" x="599.75" y="263.25">
+   <point/>
+  </object>
+  <object id="13" type="coin" x="583.818" y="87.2727">
+   <point/>
+  </object>
+  <object id="14" type="coin" x="360.75" y="86.5">
+   <point/>
+  </object>
+  <object id="15" type="slime_green" x="127.818" y="50.303">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="16" type="slime_green" x="528" y="242.545">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="17" type="slime_green" x="383.75" y="83.75">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="18" type="slime_purple" x="159.591" y="242.773">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="19" type="slime_purple" x="559.667" y="83">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="20" type="slime_purple" x="288" y="99.0909">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+ </objectgroup>
+</map>

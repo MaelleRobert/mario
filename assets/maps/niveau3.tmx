@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="60" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="24">
+ <properties>
+  <property name="intro_text">Chut... entends-tu les feuilles mortes craquer ?
+Bienvenue dans mon manoir hanté, petit chevalier.
+Mes slimes violets ont le regard perçant : approche-toi trop près et ils ne te lâcheront plus.
+Tes 5 pièces dorment dans les couloirs. Avance sans faire de bruit...</property>
+  <property name="music" value="music/time_for_adventure.mp3"/>
+  <property name="next_map" value="maps/niveau4.tmx"/>
+ </properties>
+ <tileset firstgid="1" source="../sprites/world_tileset.tsx"/>
+ <tileset firstgid="257" source="../sprites/platforms.tsx"/>
+ <layer id="1" name="background" width="60" height="20">
+  <data encoding="base64" compression="zlib">
+   eJztwzENACAMALD5fycBCUhAAhKQgAFsLKxNmhGRjY5mp6oWuJrdqlrgafb69QeLDJ1+
+  </data>
+ </layer>
+ <layer id="2" name="ground" width="60" height="20">
+  <properties>
+   <property name="collision" value="solid"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJztVlsKwzAM8097g/j+Rx2FGoQmJ2FzKIUIzLykfsVpLbONjY234vjDjiXz92uMKmD8ZnnerOPaZXeCtHvdxfO+oogBONeAg2DerPv9v4EPFvSn9ipq6K1jjZFz6IjI6YS9rDa2VVB9r4C6O4fpHlWe81PAM79++c65vb9GBt7DeHc2NjZqgbNhZYzRnuIOlfHDJ34rZ/Ka9cs8IuN5PJdG3+4ev+rFV7MhywtnZ4+HZjwIa0FOxPXGPnOHLHece8zD1HOZrnhX70yQ+7jQOTfFMTim4sRm35wYbfgcR/Me7Vi4DxyrGllPsP+jvszMfGXfxL7i6pXAnj7Nx5A7rcrjA+zZD8Q=
+  </data>
+ </layer>
+ <layer id="3" name="platform" width="60" height="20">
+  <properties>
+   <property name="collision" value="one_way"/>
+  </properties>
+  <data encoding="base64" compression="zlib">
+   eJzt0bEOADAEAFHG1v//bzsz1Cbl3iSxuBABAHhLqy+o8ered28a59/57in/p7MXOnuZ0gkAQNYBAWkAiQ==
+  </data>
+ </layer>
+ <layer id="4" name="objet" width="60" height="20">
+  <data encoding="base64" compression="zlib">
+   eJzt1rENgDAMBEBPxQiMwAhItBRsEOZG6VxESp7Yjiz9lRTWKwrxi9CobXWASWj+3SVFHDT/0fh2WwQJUKSdX3uAee9Elp7Re3g5ZoiU/T9C1Xt4rg5BRCGy9yLUn/ccPaPe7vM+c9176nuO9gHrnWc9z3o/6e5l0Vt6XS4K0hm9lKSzicjXB5ADC18=
+  </data>
+ </layer>
+ <objectgroup id="5" name="entities">
+  <object id="12" type="player" x="15.9091" y="257.909">
+   <point/>
+  </object>
+  <object id="13" type="coin" x="8" y="55.3333">
+   <point/>
+  </object>
+  <object id="14" type="coin" x="951.333" y="199.333">
+   <point/>
+  </object>
+  <object id="15" type="coin" x="920.667" y="56">
+   <point/>
+  </object>
+  <object id="16" type="coin" x="552" y="234.667">
+   <point/>
+  </object>
+  <object id="17" type="coin" x="792.667" y="217.333">
+   <point/>
+  </object>
+  <object id="18" type="slime_purple" x="47.5" y="68.25">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="19" type="slime_purple" x="367.5" y="69">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="20" type="slime_purple" x="743.75" y="98.5">
+   <properties>
+    <property name="range" type="float" value="64"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="21" type="slime_purple" x="463.5" y="228">
+   <properties>
+    <property name="range" type="float" value="64"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="22" type="slime_purple" x="807.25" y="210.25">
+   <properties>
+    <property name="range" type="float" value="32"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="23" type="slime_purple" x="191.636" y="226.182">
+   <properties>
+    <property name="range" type="float" value="48"/>
+    <property name="speed" type="float" value="30"/>
+   </properties>
+   <point/>
+  </object>
+ </objectgroup>
+</map>

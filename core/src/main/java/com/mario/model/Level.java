@@ -1,6 +1,7 @@
 package com.mario.model;
 
 import com.mario.model.entities.Collectible;
+import com.mario.model.entities.Chaser;
 import com.mario.model.entities.Entity;
 import com.mario.model.entities.Hazard;
 import com.mario.model.entities.Player;
@@ -14,6 +15,8 @@ import java.util.List;
  * Aucune dépendance au dessin.
  */
 public class Level {
+
+    private static final float VOID_DEPTH = 64f; // sous le bas de la carte : c'est le vide
 
     private final int widthInTiles;
     private final int heightInTiles;
@@ -35,6 +38,20 @@ public class Level {
         this.coinsRequired = coinsRequired;
         this.info = info;
         this.entities = new ArrayList<>(entities);
+        giveTargetToChasers();
+    }
+
+    /** Les poursuivants (slimes violets...) ont le joueur pour cible. */
+    private void giveTargetToChasers() {
+        Player player = getPlayer();
+        if (player == null) {
+            return;
+        }
+        for (Entity entity : this.entities) {
+            if (entity instanceof Chaser) {
+                ((Chaser) entity).setTarget(player);
+            }
+        }
     }
 
     public void addListener(LevelListener listener) {
@@ -70,24 +87,32 @@ public class Level {
         }
     }
 
-    /** Si le joueur touche un danger (slime...), le niveau est perdu. */
+    /** Le niveau est perdu si le joueur tombe dans le vide ou touche un danger (slime...). */
     private void checkHazards() {
         Player player = getPlayer();
         if (player == null) {
             return;
         }
+        if (player.getY() < -VOID_DEPTH) {
+            fail();
+            return;
+        }
         for (Entity entity : entities) {
             if (entity instanceof Hazard && entity.overlaps(player)) {
-                failed = true;
-                for (LevelListener listener : listeners) {
-                    listener.onPlayerHurt();
-                }
+                fail();
                 return;
             }
         }
     }
 
-    /** Vrai si le joueur a été touché : il perd ses pièces et le niveau recommence. */
+    private void fail() {
+        failed = true;
+        for (LevelListener listener : listeners) {
+            listener.onPlayerHurt();
+        }
+    }
+
+    /** Vrai si le joueur est tombé dans le vide ou a été touché : il perd ses pièces et le niveau recommence. */
     public boolean isFailed() {
         return failed;
     }

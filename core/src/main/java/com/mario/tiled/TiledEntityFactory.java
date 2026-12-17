@@ -6,6 +6,7 @@ import com.mario.model.entities.Coin;
 import com.mario.model.entities.Entity;
 import com.mario.model.entities.Player;
 import com.mario.model.entities.SlimeGreen;
+import com.mario.model.entities.SlimePurple;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -52,5 +53,11 @@ public class TiledEntityFactory {
             s.getX(), s.getY(),
             s.getFloat("speed", SlimeGreen.DEFAULT_SPEED),
             s.getFloat("range", SlimeGreen.DEFAULT_RANGE)));
+        register(SlimePurple.TYPE, s -> new SlimePurple(
+            s.getX(), s.getY(),
+            s.getFloat("speed", SlimePurple.DEFAULT_SPEED),
+            s.getFloat("range", SlimePurple.DEFAULT_RANGE),
+            s.getFloat("sight", SlimePurple.DEFAULT_SIGHT),
+            s.getFloat("chase_speed", SlimePurple.DEFAULT_CHASE_SPEED)));
     }
 }

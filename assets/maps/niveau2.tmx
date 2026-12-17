@@ -7,6 +7,7 @@ Mes slimes verts patrouillent dans les dunes.
 Ramène-moi 5 pièces, sans te faire croquer !
 Ha ha ha !</property>
   <property name="music" value="music/time_for_adventure.mp3"/>
+  <property name="next_map" value="maps/niveau3.tmx"/>
  </properties>
  <tileset firstgid="1" source="../sprites/world_tileset.tsx"/>
  <tileset firstgid="257" source="../sprites/platforms.tsx"/>
@@ -20,7 +21,7 @@ Ha ha ha !</property>
    <property name="collision" value="solid"/>
   </properties>
   <data encoding="base64" compression="zlib">
-   eJztlgkKhDAMRQPmBtMb9P53HIp+/IZ0c6zUwQeF2lTbmFXk5WUsS+d6q3xWVNa7RxrpOVTeC/JcnT/bSDroNq8RGve9zMciu4/30Lt/BpKe8Ok0Iq1Hekac85z9ezHvjo51nNdzTtof5BjH0EHlGNuejHMc7x0d65Huo1L3M7aPN0T2fObpYGW8ZudXg3vjf+MeJTuzbmpk6uwRs5fX7Tdz8qvI2ah0nmefp4BYYjy7Wfkof2Ny+YRzTW9ey+lV0vcu+L9y/mb/UiN/Yo0DNqe3xNgMdjpLa6/6L6BenKUlts/0haP4tS6h3/P6NujZUn/volYnaqCn4J7H9gCImTvqTY0vujQLmA==
+   eJztlgEKxSAIhoV5g3WD7n/HR2w/+yc1a+8V7bEPgko3NDMVeXnpy9K4XyufFZXN9kgjrYPzXZDn+rzuI/mg+9wjVOq9zMcixx1vgfXxDzufjWQX7nQakfYjrZHnPOf7vdIaudIT2Ndyrkk/yDmPYbPKObdzMvaJdXvneiR7VPx7yfHJDZEjRjkfrIz37PzXwG6cN+y4ijP7pkamGR0xurw/mlKMruzJxecpIJeYXNysvPd7kii9J/zWtL7jJb+u/B0FnyvXO75fauStNXEm7Jtek2MzxOkutb3qv4B6cZea3L7TF/bi27qFfo97Pu5Z0S959XcUXp3wQE/BPY/tAZAzI+qNxwc8eAt5
   </data>
  </layer>
  <layer id="3" name="platform" width="60" height="20">
@@ -46,7 +47,7 @@ Ha ha ha !</property>
   <object id="3" type="coin" x="376.182" y="120.182">
    <point/>
   </object>
-  <object id="4" type="coin" x="936.364" y="103.636">
+  <object id="4" type="coin" x="944" y="85.636">
    <point/>
   </object>
   <object id="5" type="coin" x="776.182" y="40.7273">

@@ -10,6 +10,7 @@ import com.mario.model.entities.Entity;
 import com.mario.model.entities.EntityState;
 import com.mario.model.entities.Player;
 import com.mario.model.entities.SlimeGreen;
+import com.mario.model.entities.SlimePurple;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -53,6 +54,12 @@ public class EntityRenderer implements Disposable {
         setFeetPadding(SlimeGreen.TYPE, 0f);
         spritesFacingLeft.add(SlimeGreen.TYPE);
         register(SlimeGreen.TYPE, EntityState.IDLE, slime.animation(1, 0, 4, 0.15f));
+
+        // Slime violet : même feuille que le vert, autres couleurs.
+        SpriteSheet purple = addSheet("sprites/slime_purple.png", 24, 24);
+        setFeetPadding(SlimePurple.TYPE, 0f);
+        spritesFacingLeft.add(SlimePurple.TYPE);
+        register(SlimePurple.TYPE, EntityState.IDLE, purple.animation(1, 0, 4, 0.15f));
     }
 
     private SpriteSheet addSheet(String file, int frameWidth, int frameHeight) {
