@@ -25,7 +25,7 @@ FIN</property>
    <property name="collision" value="solid"/>
   </properties>
   <data encoding="base64" compression="zlib">
-   eJztUUEKwCAM8+Z8gfMF/v+H22CFELTtNsd2MFAKpq1JG8LExHdYIAJl5r5AhQiUmXsDlvfR+rT9t+5UldoR4NmaP88emH+qTZvv0afVPkVP21/wNz0TExZWCA8i9PW4EZBZZY98oa+c+ehpeYsUd3WlDmfNzpDFWyZeOPHi0empkbnpDO2WWIv6EmjL8Ma+efeeG4p3+RNvqdVbs1u7xre7kN4CbxsCFQ5z
+   eJztUlsKgDAM25/uBHMn8P43VGGBEDrpZFM/FiiVvtY0hjAx8R1WsiBec19gJwviNTcCFneOjdrPur+l027UvnEPi5/nDj31Um2Yu3e/Wm0PqDaj/9VWjNKlJ/6828T72Mg8WKivlusBzMqnpYa+XPzVY3FbKt+te8VKjs1CIg9uSfLoBxfPnp4avBmL3WnJtbxfLHHWBbOYt97eoyFugTdZy7t6vR/PYS5cy7GnQG+m2AFU8w6R
   </data>
  </layer>
  <layer id="3" name="platform" width="40" height="20">
@@ -33,12 +33,12 @@ FIN</property>
    <property name="collision" value="one_way"/>
   </properties>
   <data encoding="base64" compression="zlib">
-   eJzt1DEKACAMA8D0AdX//1acbVFQMIXc1DGEUECkhmZAt/V2+5fpVIWMkvNgdwyYdsXa0cTUU0YZ36iQUWQn+qeMv/XGAHS3AUc=
+   eJzt1DEKACAMA8D0AdX//1acW1FQMIXc1DGEUECkhmZAt3i7/ct0ygtllciT3TFg2hNrRxNTTyvK+EaFjCI72T9l/K03BvOWAVU=
   </data>
  </layer>
  <layer id="4" name="objet" width="40" height="20">
   <data encoding="base64" compression="zlib">
-   eJxjYBgFIxk0DrQDRgHRYDSuRsEoGAWjAAGGQ5lIDz8Mh3AiB4xUfw8VAABPqQMH
+   eJxjYBgFIxk0DrQDRgHRYDSuRsEoGAWjAAFGy0TiwEgNp5Hq76ECAM6PAoY=
   </data>
  </layer>
  <objectgroup id="9" name="entities">
@@ -54,7 +54,7 @@ FIN</property>
   <object id="12" type="coin" x="599.75" y="263.25">
    <point/>
   </object>
-  <object id="13" type="coin" x="583.818" y="87.2727">
+  <object id="13" type="coin" x="560" y="87.8182">
    <point/>
   </object>
   <object id="14" type="coin" x="360.75" y="86.5">
@@ -81,7 +81,7 @@ FIN</property>
    </properties>
    <point/>
   </object>
-  <object id="18" type="slime_purple" x="159.591" y="242.773">
+  <object id="18" type="slime_purple" x="160.091" y="258.023">
    <properties>
     <property name="range" type="float" value="32"/>
     <property name="speed" type="float" value="30"/>
@@ -95,7 +95,7 @@ FIN</property>
    </properties>
    <point/>
   </object>
-  <object id="20" type="slime_purple" x="288" y="99.0909">
+  <object id="20" type="slime_purple" x="280.667" y="129.091">
    <properties>
     <property name="range" type="float" value="32"/>
     <property name="speed" type="float" value="30"/>
