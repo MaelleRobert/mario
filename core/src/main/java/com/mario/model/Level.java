@@ -144,10 +144,6 @@ public class Level {
         return player != null && coinsRequired > 0 && player.getCoins() >= coinsRequired;
     }
 
-    public CollisionGrid getCollisions() {
-        return collisions;
-    }
-
     public List<Entity> getEntities() {
         return Collections.unmodifiableList(entities);
     }

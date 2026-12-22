@@ -17,11 +17,6 @@ public enum TileCollision {
         this.tiledName = tiledName;
     }
 
-    /** Valeur écrite dans la propriété "collision" d'un calque Tiled. */
-    public String getTiledName() {
-        return tiledName;
-    }
-
     /** Renvoie la constante correspondant au texte Tiled, ou null si inconnu. */
     public static TileCollision fromTiledName(String name) {
         for (TileCollision value : values()) {
