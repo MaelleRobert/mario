@@ -4,6 +4,7 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.mario.controller.GameController;
 import com.mario.model.Level;
 import com.mario.model.LevelInfo;
 import com.mario.tiled.TiledMapLoader;
@@ -33,9 +34,12 @@ public class MarioGame extends Game {
         Level level = loader.buildLevel(map);
         LevelInfo info = level.getInfo();
 
-        Runnable play = () -> switchTo(new GameScreen(map, level,
-            () -> onLevelCompleted(info),
-            () -> loadLevel(mapPath, false)));
+        Runnable play = () -> {
+            GameController controller = new GameController(level,
+                () -> onLevelCompleted(info),
+                () -> loadLevel(mapPath, false));
+            switchTo(new GameScreen(map, controller));
+        };
 
         if (withIntro && info.getIntroText() != null) {
             switchTo(new TextScreen(info.getIntroText(), play));

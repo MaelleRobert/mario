@@ -9,56 +9,43 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import com.mario.controller.PlayerController;
+import com.mario.controller.GameController;
 import com.mario.model.Level;
 import com.mario.model.entities.Player;
 
 /**
- * Écran de jeu d'un niveau : assemble le niveau, les rendus (monde, interface), le son,
- * la musique et le contrôleur du joueur. La caméra suit le joueur sans sortir de la carte.
- * Possède la carte (la libère à la fin). Quand l'objectif est atteint (ou le niveau perdu),
- * appelle l'action correspondante après une courte pause.
+ * Vue d'un niveau (le "V" du MVC) : dessine le monde et l'interface, joue la musique et
+ * les sons, et fait suivre le joueur par la caméra. Toute la logique de jeu est dans le
+ * GameController. Possède la carte (la libère à la fin).
  */
 public class GameScreen implements Screen {
 
     // Zone visible en pixels du monde.
     private static final float VIEW_WIDTH = 320f;
     private static final float VIEW_HEIGHT = 240f;
-    // Un trop grand pas de temps (fenêtre déplacée, lenteur) ferait traverser les murs.
-    private static final float MAX_DELTA = 1f / 30f;
-    private static final float COMPLETION_DELAY = 0.8f; // pause (s) après la dernière pièce
-    private static final float FAIL_DELAY = 0.7f;       // pause (s) après avoir touché un slime
     private static final float MUSIC_VOLUME = 0.4f;
 
+    private final GameController controller;
     private final Level level;
     private final Player player;                      // null si la carte n'a pas de joueur
     private final WorldRenderer worldRenderer;
     private final HudRenderer hudRenderer = new HudRenderer(VIEW_WIDTH, VIEW_HEIGHT);
     private final SoundEffects soundEffects = new SoundEffects();
-    private final PlayerController playerController; // null si la carte n'a pas de joueur
     private final Music music;                        // null si le niveau n'a pas de musique
-    private final Runnable onLevelCompleted;
-    private final Runnable onLevelFailed;
     private final OrthographicCamera camera = new OrthographicCamera();
     private final Viewport viewport = new FitViewport(VIEW_WIDTH, VIEW_HEIGHT, camera);
 
-    private float endElapsed = 0f; // temps écoulé depuis la fin (réussite ou échec) du niveau
-    private boolean finished = false;
-
-    public GameScreen(TiledMap map, Level level, Runnable onLevelCompleted, Runnable onLevelFailed) {
-        this.level = level;
-        this.onLevelCompleted = onLevelCompleted;
-        this.onLevelFailed = onLevelFailed;
+    public GameScreen(TiledMap map, GameController controller) {
+        this.controller = controller;
+        this.level = controller.getLevel();
+        this.player = level.getPlayer();
         this.worldRenderer = new WorldRenderer(map);
         this.level.addListener(soundEffects);
         this.music = loadMusic(level.getInfo().getMusicPath());
 
-        this.player = level.getPlayer();
         if (player != null) {
-            this.playerController = new PlayerController(player);
             camera.position.set(player.getX(), player.getY(), 0);
         } else {
-            this.playerController = null;
             camera.position.set(level.getWidthInPixels() / 2, level.getHeightInPixels() / 2, 0);
         }
     }
@@ -93,26 +80,8 @@ public class GameScreen implements Screen {
 
     @Override
     public void render(float delta) {
-        float dt = Math.min(delta, MAX_DELTA);
-
-        if (level.isCompleted()) {
-            if (player != null) {
-                player.setMoveDirection(0); // le joueur s'arrête pendant la pause
-            }
-        } else if (playerController != null) {
-            playerController.update();
-        }
-        level.update(dt);
-
-        if (!finished && (level.isCompleted() || level.isFailed())) {
-            endElapsed += dt;
-            float delay = level.isCompleted() ? COMPLETION_DELAY : FAIL_DELAY;
-            if (endElapsed >= delay) {
-                finished = true;
-                // Remplace (et libère) cet écran : on ne touche plus à rien ensuite.
-                (level.isCompleted() ? onLevelCompleted : onLevelFailed).run();
-                return;
-            }
+        if (!controller.update(delta)) {
+            return; // le niveau est fini : l'écran vient d'être remplacé, on n'y touche plus
         }
 
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
@@ -123,7 +92,7 @@ public class GameScreen implements Screen {
         clampCamera();
         camera.update();
 
-        worldRenderer.render(camera, level.getEntities(), dt);
+        worldRenderer.render(camera, level.getEntities(), delta);
         if (player != null) {
             hudRenderer.render(player.getCoins(), level.getCoinsRequired());
         }
